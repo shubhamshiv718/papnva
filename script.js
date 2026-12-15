@@ -1,17 +1,30 @@
-const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    const navActions = document.getElementById('navActions');
-    menuToggle.addEventListener('click', () => {
-      const open = menuToggle.getAttribute('aria-expanded') !== 'true';
-      menuToggle.setAttribute('aria-expanded', String(open));
-      menuToggle.textContent = open ? '×' : '☰';
-      navLinks.classList.toggle('open', open);
-      navActions.classList.toggle('open', open);
+
+(function () {
+  const menuBtn = document.getElementById('menuBtn');
+  const nav = document.getElementById('navLinks');
+
+  // Mobile Navigation Menu
+  if (menuBtn && nav) {
+    menuBtn.addEventListener('click', function () {
+      const isOpen = nav.classList.toggle('open');
+
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.textContent = isOpen ? '✕' : '☰';
     });
-    document.querySelectorAll('#navLinks a').forEach(link => link.addEventListener('click', () => {
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.textContent = '☰';
-      navLinks.classList.remove('open');
-      navActions.classList.remove('open');
-    }));
-    document.getElementById('year').textContent = new Date().getFullYear();
+
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        nav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = '☰';
+      });
+    });
+  }
+
+  // Automatic Copyright Year
+  const year = document.getElementById('year');
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+})();
